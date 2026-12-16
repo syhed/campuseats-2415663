@@ -4,7 +4,6 @@ import { useCart } from '../hooks/useCart.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
-// B4 (matric digit 3): favourites live in the cart context; this page shows them all.
 function FavouritePage() {
   const { vendors, loading, error, reload } = useVendors()
   const { favourites } = useCart()

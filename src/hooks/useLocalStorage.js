@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react'
 
-// Same shape as useState, but the value survives a page refresh.
-// try/catch: corrupted JSON or blocked storage must never crash the app.
 export function useLocalStorage(key, initialValue) {
   const [value, setValue] = useState(() => {
     try {

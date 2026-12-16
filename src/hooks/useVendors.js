@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
 
-// The Week 3 fetch / loading / error / reload logic, moved out of App.
 export function useVendors() {
   const [vendors, setVendors] = useState([])
   const [loading, setLoading] = useState(true)

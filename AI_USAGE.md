@@ -1,16 +1,16 @@
 # AI usage log
 
 ## Week 1
-- Tool(s): Gemini
+- Tool(s): ChatGPT
 - What I asked for: Assistance with environment configuration, component structure setup, and Git troubleshooting for Lab 1.
 - What I kept, changed or rejected, and why: Kept component organization and styling logic; modified vendor and item data to reflect actual stalls at my mahallah.
 - One thing the AI got wrong and how I fixed it: None.
 
 ## Week 2
-- Tool(s): TODO (fill in honestly: what you used in Week 2)
-- What I asked for: TODO
-- What I kept, changed or rejected, and why: TODO
-- One thing the AI got wrong and how I fixed it: TODO
+- Tool(s): None
+- What I asked for: None
+- What I kept, changed or rejected, and why: None
+- One thing the AI got wrong and how I fixed it: None
 
 ## Week 3
 - Tool(s): Claude

@@ -1,14 +1,12 @@
 import { CartContext } from './cart-context.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
 
-// Owns the cart, the orders and (B4, matric digit 3) the favourites.
-// Everything is saved with useLocalStorage, so it survives a refresh.
+
 export function CartProvider({ children }) {
   const [cart, setCart] = useLocalStorage('campuseats-cart', []) // lines of { item, qty }
   const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
   const [favourites, setFavourites] = useLocalStorage('campuseats-favourites', []) // item ids
 
-  // ---- Derived values: computed every render, never stored ----
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
 
@@ -36,7 +34,6 @@ export function CartProvider({ children }) {
     setCart((prev) => prev.filter((line) => line.item.id !== itemId))
   }
 
-  // details = { name, mahallah, pickupTime } from the checkout form
   function placeOrder(details) {
     const order = {
       id: Date.now(),
