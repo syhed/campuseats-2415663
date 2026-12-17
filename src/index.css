@@ -154,3 +154,8 @@ a.card:hover { border-color: var(--green-light); }
 .fav-btn.active { color: #d6336c; }
 .fav-toggle { display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 0.75rem;
   font-size: 0.95rem; cursor: pointer; }
+
+/* Week 6: order status steps */
+.status-steps { display: flex; gap: 0.4rem; list-style: none; padding: 0; flex-wrap: wrap; }
+.status-steps li { padding: 0.15rem 0.6rem; border-radius: 999px; background: #eef0f3; font-size: 0.8rem; }
+.status-steps li.done { background: var(--green); color: #fff; }

@@ -5,7 +5,6 @@ import {useAuth} from '../hooks/useAuth.js'
 export function CartProvider({ children }) {
   const { user } = useAuth()
   const [cart, setCart] = useLocalStorage('campuseats-cart', []) // lines of { item, qty }
-  const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
   const [favourites, setFavourites] = useLocalStorage(
     user ? `ce-favs-${user.uid}` : 'ce-favs-guest', []
   )
@@ -36,28 +35,19 @@ export function CartProvider({ children }) {
     setCart((prev) => prev.filter((line) => line.item.id !== itemId))
   }
 
-  function placeOrder(details) {
-    const order = {
-      id: Date.now(),
-      ...details,
-      items: cart,
-      total,
-      placedAt: new Date().toISOString(),
-    }
-    setOrders((prev) => [order, ...prev]) // newest first
-    setCart([])
-    return order
-  }
-
   function toggleFavourite(itemId) {
     setFavourites((prev) =>
       prev.includes(itemId) ? prev.filter((id) => id !== itemId) : [...prev, itemId]
     )
   }
 
+   function clearCart() { 
+    setCart([]) 
+  }
+
   const value = {
-    cart, orders, count, total,
-    addToCart, changeQty, removeFromCart, placeOrder,
+    cart, count, total,
+    addToCart, changeQty, removeFromCart, clearCart,
     favourites, toggleFavourite,
   }
 
