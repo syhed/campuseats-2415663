@@ -1,20 +1,18 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router'
-import { useVendors } from '../hooks/useVendors.js'
+import { useVendor } from '../hooks/useVendor.js'
 import { useCart } from '../hooks/useCart.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 
 function VendorPage() {
-  const { id } = useParams() // /vendor/:id
-  const { vendors, loading, error, reload } = useVendors()
+  const { id } = useParams()
+  const { vendor, menu, loading, error } = useVendor(id)
   const { favourites } = useCart()
   const [favouritesOnly, setFavouritesOnly] = useState(false)
 
   if (loading) return <Loading />
-  if (error) return <ErrorMessage message={error} onRetry={reload} />
-
-  const vendor = vendors.find((v) => v.id === id)
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
   if (!vendor) {
     return (
       <div className="card">
@@ -25,9 +23,11 @@ function VendorPage() {
     )
   }
 
+  // Each cart line must know its vendor, so orders can be split per vendor.
+  const items = menu.map((item) => ({ ...item, vendorName: vendor.name }))
   const visibleItems = favouritesOnly
-    ? vendor.menu.filter((item) => favourites.includes(item.id))
-    : vendor.menu
+    ? items.filter((item) => favourites.includes(item.id))
+    : items
 
   return (
     <section>
@@ -40,7 +40,7 @@ function VendorPage() {
           checked={favouritesOnly}
           onChange={(e) => setFavouritesOnly(e.target.checked)}
         />
-        Favourites only ({vendor.menu.filter((i) => favourites.includes(i.id)).length})
+        Favourites only ({items.filter((i) => favourites.includes(i.id)).length})
       </label>
       <MenuList
         items={visibleItems}
