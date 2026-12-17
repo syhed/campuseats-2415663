@@ -11,6 +11,7 @@ import { AuthProvider } from './context/AuthProvider.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
+import SeedPage from './pages/SeedPage.jsx'
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
               <Route path="favourites" element={<FavouritesPage />} />
               <Route path="*" element={<NotFoundPage />} />
               <Route path="login" element={<LoginPage />} />
+              {import.meta.env.DEV && <Route path="seed" element={<SeedPage />} />}
               <Route path="register" element={<RegisterPage />} />
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />

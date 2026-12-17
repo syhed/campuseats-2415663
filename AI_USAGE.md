@@ -23,3 +23,9 @@
 - What I asked for: Help with the whole Week 4 lab: custom hooks (useLocalStorage, useVendors, useCart), a CartProvider context for cart, orders and favourites, React Router pages with a Layout and Outlet, useNavigate after checkout, a 404 and an unknown-vendor page, and my personal feature step for matric digit 3 (a /favourites page with favourites moved into the context).
 - What I kept, changed or rejected, and why: TODO (write what YOU changed after reading the code, e.g. wording, your own restaurant data, anything you rewrote)
 - One thing the AI got wrong and how I fixed it: TODO (e.g. a bug or install problem you hit while testing, such as forgetting npm install react-router)
+
+## Week 5
+- Tool(s): Claude.
+- What I asked for: the parts you asked me for, for example help with Firebase setup, AuthProvider, login and register pages, protected routes, and the per-user favourites key. Say that I guided you step by step and gave some code, and that you typed it.
+- What I kept, changed or rejected, and why: what you actually did, for example "I typed all the files myself and checked each step in the browser."
+- One thing the AI got wrong and how I fixed it: a real bug you hit. You have two good ones: the cart and orders routes were listed twice and the guard didn't work, and the default-versus-named import error for AuthProvider. The first bug came from the route tree, so describe what you found and how it was fixed. 
