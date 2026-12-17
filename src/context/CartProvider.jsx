@@ -1,12 +1,14 @@
 import { CartContext } from './cart-context.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
-
+import {useAuth} from '../hooks/useAuth.js'
 
 export function CartProvider({ children }) {
+  const { user } = useAuth()
   const [cart, setCart] = useLocalStorage('campuseats-cart', []) // lines of { item, qty }
   const [orders, setOrders] = useLocalStorage('campuseats-orders', [])
-  const [favourites, setFavourites] = useLocalStorage('campuseats-favourites', []) // item ids
-
+  const [favourites, setFavourites] = useLocalStorage(
+    user ? `ce-favs-${user.uid}` : 'ce-favs-guest', []
+  )
   const count = cart.reduce((sum, line) => sum + line.qty, 0)
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
 
