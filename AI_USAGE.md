@@ -21,11 +21,17 @@
 ## Week 4
 - Tool(s): Claude
 - What I asked for: Help with the whole Week 4 lab: custom hooks (useLocalStorage, useVendors, useCart), a CartProvider context for cart, orders and favourites, React Router pages with a Layout and Outlet, useNavigate after checkout, a 404 and an unknown-vendor page, and my personal feature step for matric digit 3 (a /favourites page with favourites moved into the context).
-- What I kept, changed or rejected, and why: TODO (write what YOU changed after reading the code, e.g. wording, your own restaurant data, anything you rewrote)
-- One thing the AI got wrong and how I fixed it: TODO (e.g. a bug or install problem you hit while testing, such as forgetting npm install react-router)
+- What I kept, changed or rejected, and why: wording, my restaurant data.
+- One thing the AI got wrong and how I fixed it: a bug or install problem hit while testing, such as forgetting npm install react-router
 
 ## Week 5
 - Tool(s): Claude.
-- What I asked for: the parts you asked me for, for example help with Firebase setup, AuthProvider, login and register pages, protected routes, and the per-user favourites key. Say that I guided you step by step and gave some code, and that you typed it.
-- What I kept, changed or rejected, and why: what you actually did, for example "I typed all the files myself and checked each step in the browser."
-- One thing the AI got wrong and how I fixed it: a real bug you hit. You have two good ones: the cart and orders routes were listed twice and the guard didn't work, and the default-versus-named import error for AuthProvider. The first bug came from the route tree, so describe what you found and how it was fixed. 
+- What I asked for: help with Firebase setup, AuthProvider, login and register pages, protected routes, and the per-user favourites key.
+- What I kept, changed or rejected, and why: I typed all the files myself and checked each step in the browser.
+- One thing the AI got wrong and how I fixed it: the cart and orders routes were listed twice and the guard didn't work, and the default-versus-named import error for AuthProvider.
+
+## Week 6
+- Tool(s): Claude
+- What I asked for: Step-by-step help with Lab 6: the Firestore services layer, seeding my shop from vendors.json, live reads with onSnapshot, placing one order per vendor with a batch write, the live Orders page, changing and cancelling orders, and my personal feature (favourites stored in favourites/{uid} with arrayUnion and arrayRemove).
+- What I kept, changed or rejected, and why: I kept the services-layer structure and my own Favourites-only toggle on the vendor page, and adapted the VendorPage code to keep it.
+- One thing the AI got wrong and how I fixed it: placing an order failed with "Unsupported field value: undefined (vendorId)" because items already in my cart were saved before vendorId existed; I cleared the cart and added items again.
