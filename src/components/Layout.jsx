@@ -1,15 +1,19 @@
 import { Outlet } from 'react-router'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
+import { Suspense } from 'react'
+import { Loading } from './Status.jsx'
 
 // Every route is a child of this one: the page renders where <Outlet /> is.
 function Layout() {
   return (
     <>
       <Header />
-      <main className="container">
-        <Outlet />
-      </main>
+        <main className="container">
+          <Suspense fallback={<Loading />}>
+            <Outlet />
+          </Suspense>
+        </main>
       <Footer />
     </>
   )
